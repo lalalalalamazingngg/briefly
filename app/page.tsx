@@ -1,327 +1,356 @@
-const articles = [
-  {
-    title: "Global Climate Summit Begins",
-    source: { name: "Reuters" },
-    category: "World",
-    description:
-      "World leaders gathered to discuss climate policies and emissions goals amid growing international pressure.",
-    time: "2 min read",
-    url: "https://www.reuters.com",
-  },
-
-  {
-    title: "AI Healthcare Study Shows Major Progress",
-    source: { name: "BBC" },
-    category: "Tech & AI",
-    description:
-      "Researchers published new findings on how AI tools may improve early disease detection.",
-    time: "3 min read",
-    url: "https://www.bbc.com",
-  },
-
-  {
-    title: "Global Markets React To Interest Rate Talks",
-    source: { name: "Bloomberg" },
-    category: "Markets",
-    description:
-      "Stocks fluctuated after central bank officials hinted at possible policy changes later this year.",
-    time: "2 min read",
-    url: "https://www.bloomberg.com",
-  },
-
-  {
-    title: "NBA Finals Draw Record Viewership",
-    source: { name: "ESPN" },
-    category: "Sports",
-    description:
-      "The finals saw the highest ratings in years among younger audiences across streaming platforms.",
-    time: "1 min read",
-    url: "https://www.espn.com",
-  },
-
-  {
-    title: "Scientists Discover New Ocean Species",
-    source: { name: "National Geographic" },
-    category: "Science",
-    description:
-      "Marine researchers uncovered several previously undocumented species deep in the Pacific Ocean.",
-    time: "4 min read",
-    url: "https://www.nationalgeographic.com",
-  },
-
-  {
-    title: "Fashion Industry Moves Toward Sustainability",
-    source: { name: "Vogue" },
-    category: "Culture",
-    description:
-      "Luxury brands are increasingly adopting sustainable production methods and recycled materials.",
-    time: "2 min read",
-    url: "https://www.vogue.com",
-  },
-];
+import Link from "next/link";
 
 export default function Home() {
   return (
     <main className="min-h-screen bg-[#faf7f5] text-[#1a1a1a]">
 
       {/* Top Bar */}
-      <div className="bg-[#1c1c1c] text-[#f8f5f2] text-sm px-6 py-3 flex justify-between">
-        <p className="font-medium">Briefly</p>
+      <div className="bg-[#1d1d1d] text-white px-6 py-3 flex justify-between text-sm">
+
+        <p className="font-medium">
+          Briefly
+        </p>
 
         <p className="text-gray-300">
-          Calm news for busy people
+          A calmer way to understand the world
         </p>
+
       </div>
 
       {/* Navbar */}
-      <nav className="sticky top-0 z-50 backdrop-blur-xl bg-white/80 border-b border-[#ece7e2] px-8 py-5 flex items-center justify-between">
+      <nav className="sticky top-0 z-50 backdrop-blur-xl bg-white/80 border-b border-[#ece7e2] px-8 py-5">
 
-        <div>
-          <h1 className="text-4xl font-black tracking-tight">
-            BRIEFLY
-          </h1>
+        <div className="max-w-7xl mx-auto flex justify-between items-center">
 
-          <p className="text-sm text-gray-500 mt-1">
-            Modern global news, simplified.
-          </p>
-        </div>
+          <div>
 
-        <div className="hidden md:flex gap-7 text-sm font-medium text-gray-600">
-          <p className="hover:text-black cursor-pointer transition">
-            World
-          </p>
+            <h1 className="text-4xl font-black tracking-tight">
+              BRIEFLY
+            </h1>
 
-          <p className="hover:text-black cursor-pointer transition">
-            Markets
-          </p>
+            <p className="text-sm text-gray-500 mt-1">
+              Modern news, thoughtfully simplified.
+            </p>
 
-          <p className="hover:text-black cursor-pointer transition">
-            Tech & AI
-          </p>
+          </div>
 
-          <p className="hover:text-black cursor-pointer transition">
-            Culture
-          </p>
+          <div className="hidden md:flex gap-8 text-sm text-gray-600 font-medium">
 
-          <p className="hover:text-black cursor-pointer transition">
-            Science
-          </p>
+            <button className="hover:text-black transition">
+              World
+            </button>
+
+            <button className="hover:text-black transition">
+              Technology
+            </button>
+
+            <button className="hover:text-black transition">
+              Markets
+            </button>
+
+            <button className="hover:text-black transition">
+              Science
+            </button>
+
+            <button className="hover:text-black transition">
+              Sports
+            </button>
+
+          </div>
+
         </div>
 
       </nav>
+
+      {/* Trending */}
+      <div className="border-b border-[#ece7e2] bg-white px-8 py-3 overflow-x-auto">
+
+        <div className="max-w-7xl mx-auto flex gap-4 text-sm whitespace-nowrap">
+
+          <span className="font-semibold text-[#5b6ea6]">
+            Trending
+          </span>
+
+          <p className="text-gray-600">
+            Climate Summit
+          </p>
+
+          <p className="text-gray-600">
+            AI Healthcare
+          </p>
+
+          <p className="text-gray-600">
+            Interest Rates
+          </p>
+
+          <p className="text-gray-600">
+            NBA Finals
+          </p>
+
+          <p className="text-gray-600">
+            Ocean Research
+          </p>
+
+        </div>
+
+      </div>
 
       {/* Hero */}
       <section className="px-8 py-14">
 
         <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-8">
 
-          {/* Left Hero */}
-          <div className="bg-white rounded-[2.5rem] p-10 shadow-sm border border-[#efe7e3]">
+          <div className="bg-white rounded-[2.5rem] p-10 border border-[#efe7e3] shadow-sm">
 
-            <div className="inline-block bg-[#ffe3ea] text-[#cc6f8d] text-xs font-semibold px-4 py-2 rounded-full mb-5">
-              TODAY’S TOP STORY
+            <div className="inline-block bg-[#ffe5eb] text-[#b86b84] text-xs font-semibold px-4 py-2 rounded-full mb-6">
+              DAILY BRIEFING
             </div>
 
             <h2 className="text-6xl font-black leading-[1.05] tracking-tight mb-6">
-              News that feels lighter, clearer, and easier to follow.
+              Understand the world without the noise.
             </h2>
 
-            <p className="text-gray-600 text-lg leading-relaxed mb-8 max-w-xl">
-              Briefly brings together global headlines, AI-powered summaries,
-              and thoughtful design into one calm modern reading experience.
+            <p className="text-lg text-gray-600 leading-relaxed mb-8 max-w-xl">
+              Briefly gathers reporting from multiple sources and transforms
+              it into concise, balanced debriefs designed for modern readers.
             </p>
-
-            <button className="bg-[#1c1c1c] hover:bg-black transition text-white px-7 py-4 rounded-full font-semibold shadow-lg">
-              Explore Today’s Stories
-            </button>
-
-          </div>
-
-          {/* Right Feature Card */}
-          <div className="bg-gradient-to-br from-[#dfefff] to-[#f7e8ff] rounded-[2.5rem] p-10 flex flex-col justify-between shadow-sm border border-white">
-
-            <div>
-
-              <div className="inline-block bg-white/70 backdrop-blur-md text-[#5b6ea6] text-xs font-semibold px-4 py-2 rounded-full mb-6">
-                AI SUMMARIES
-              </div>
-
-              <h3 className="text-4xl font-black leading-tight mb-5">
-                Understand major stories in under 60 seconds.
-              </h3>
-
-              <p className="text-gray-700 leading-relaxed text-lg">
-                Briefly transforms overwhelming headlines into fast,
-                approachable updates designed for everyday readers.
-              </p>
-
-            </div>
-
-            <div className="flex flex-wrap gap-3 mt-10">
-
-              <div className="bg-white/70 px-4 py-2 rounded-full text-sm">
-                Global News
-              </div>
-
-              <div className="bg-white/70 px-4 py-2 rounded-full text-sm">
-                Quick Reads
-              </div>
-
-              <div className="bg-white/70 px-4 py-2 rounded-full text-sm">
-                Balanced Coverage
-              </div>
-
-            </div>
-
-          </div>
-
-        </div>
-
-      </section>
-
-      {/* Headlines */}
-      <section className="max-w-7xl mx-auto px-8 pb-20">
-
-        <div className="flex justify-between items-center mb-10">
-
-          <div>
-            <h2 className="text-4xl font-black mb-2">
-              Latest Stories
-            </h2>
-
-            <p className="text-gray-500">
-              Curated updates from around the world
-            </p>
-          </div>
-
-          <div className="hidden md:block text-sm text-gray-400 uppercase tracking-widest">
-            Updated Live
-          </div>
-
-        </div>
-
-        <div className="grid lg:grid-cols-2 gap-7">
-
-          {articles.map((article, index) => (
 
             <a
-              href={article.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              key={index}
-              className="group bg-white rounded-[2rem] p-8 border border-[#efe7e3] hover:shadow-2xl hover:-translate-y-1 transition duration-300"
+              href="#stories"
+              className="inline-block bg-[#1d1d1d] text-white px-7 py-4 rounded-full font-semibold hover:bg-black transition"
             >
-
-              <div className="flex items-center justify-between mb-6">
-
-                <div className="flex gap-3 items-center">
-
-                  <span className="bg-[#edf2ff] text-[#5b6ea6] text-xs font-semibold px-4 py-2 rounded-full">
-                    {article.category}
-                  </span>
-
-                  <span className="text-sm text-gray-400">
-                    {article.time}
-                  </span>
-
-                </div>
-
-                <div className="w-3 h-3 rounded-full bg-[#ffd7e2]"></div>
-
-              </div>
-
-              <h3 className="text-3xl font-black leading-tight mb-5 group-hover:text-[#5b6ea6] transition">
-                {article.title}
-              </h3>
-
-              <p className="text-gray-600 leading-relaxed text-lg mb-8">
-                {article.description}
-              </p>
-
-              <div className="flex items-center justify-between pt-5 border-t border-[#f2ece8]">
-
-                <div>
-
-                  <p className="text-xs uppercase tracking-widest text-gray-400 mb-1">
-                    Source
-                  </p>
-
-                  <p className="font-semibold">
-                    {article.source.name}
-                  </p>
-
-                </div>
-
-                <button className="bg-[#edf2ff] text-[#5b6ea6] px-5 py-3 rounded-full font-semibold hover:bg-[#dfe7ff] transition">
-                  ✨ Read Briefly
-                </button>
-
-              </div>
-
+              Explore Stories
             </a>
 
-          ))}
+          </div>
+
+          <div className="bg-gradient-to-br from-[#dfefff] to-[#f8e8ff] rounded-[2.5rem] p-10">
+
+            <div className="inline-block bg-white/70 text-[#5b6ea6] text-xs font-semibold px-4 py-2 rounded-full mb-6">
+              AI SUMMARIES
+            </div>
+
+            <h3 className="text-4xl font-black leading-tight mb-5">
+              Multiple perspectives, one clear understanding.
+            </h3>
+
+            <p className="text-gray-700 text-lg leading-relaxed">
+              Every Briefly debrief combines reporting from trusted outlets
+              into a faster, easier way to stay informed.
+            </p>
+
+          </div>
 
         </div>
 
       </section>
 
-      {/* Footer */}
-      <footer className="border-t border-[#ece7e2] bg-white px-8 py-14">
+      {/* Featured Story */}
+      <section className="max-w-7xl mx-auto px-8 pb-16">
 
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between gap-10">
+        <Link
+          href="/briefing/climate-summit"
+          className="grid lg:grid-cols-2 gap-10 bg-white border border-[#efe7e3] rounded-[2.5rem] overflow-hidden hover:shadow-2xl transition duration-300"
+        >
 
-          <div>
+          <img
+            src="https://images.unsplash.com/photo-1569163139394-de4e4f43e4e5?q=80&w=1600&auto=format&fit=crop"
+            className="w-full h-full object-cover min-h-[500px]"
+          />
 
-            <h2 className="text-3xl font-black mb-4">
-              BRIEFLY
+          <div className="p-10 flex flex-col justify-center">
+
+            <div className="inline-block bg-[#ffe5eb] text-[#b86b84] text-xs font-semibold px-4 py-2 rounded-full mb-6 w-fit">
+              FEATURED STORY
+            </div>
+
+            <h2 className="text-5xl font-black leading-tight mb-6">
+              Global Climate Summit Opens Amid Growing Pressure
             </h2>
 
-            <p className="text-gray-500 leading-relaxed max-w-md">
-              A calmer way to stay informed. Briefly combines modern design,
-              global journalism, and AI-powered summaries into one thoughtful
-              news experience.
+            <p className="text-lg text-gray-600 leading-relaxed mb-8">
+              Leaders from more than 100 countries gathered this week
+              to negotiate updated climate commitments as scientists
+              continue warning about rising global temperatures.
             </p>
+
+            <div className="flex gap-6 text-sm text-gray-400 mb-8">
+
+              <p>6 minute read</p>
+
+              <p>Reuters • BBC • AP</p>
+
+            </div>
+
+            <div className="bg-[#edf2ff] text-[#5b6ea6] px-6 py-4 rounded-full font-semibold w-fit">
+              Read Full Debrief →
+            </div>
 
           </div>
 
-          <div className="flex gap-16">
+        </Link>
 
-            <div>
+      </section>
 
-              <p className="font-bold mb-4">
-                Explore
+      {/* Stories */}
+      <section
+        id="stories"
+        className="max-w-7xl mx-auto px-8 pb-24"
+      >
+
+        <div className="space-y-20">
+
+          {/* Technology */}
+          <div>
+
+            <div className="flex justify-between items-center mb-8">
+
+              <h2 className="text-3xl font-black">
+                Technology
+              </h2>
+
+              <p className="text-sm text-gray-400">
+                AI, innovation & emerging tech
               </p>
-
-              <div className="space-y-3 text-gray-500">
-                <p>World</p>
-                <p>Markets</p>
-                <p>Technology</p>
-                <p>Culture</p>
-              </div>
 
             </div>
 
-            <div>
+            <Link
+              href="/briefing/ai-healthcare"
+              className="grid lg:grid-cols-2 bg-white border border-[#efe7e3] rounded-[2rem] overflow-hidden hover:shadow-2xl transition"
+            >
 
-              <p className="font-bold mb-4">
-                Features
-              </p>
+              <img
+                src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?q=80&w=1600&auto=format&fit=crop"
+                className="w-full h-full object-cover min-h-[320px]"
+              />
 
-              <div className="space-y-3 text-gray-500">
-                <p>AI Summaries</p>
-                <p>Quick Reads</p>
-                <p>Balanced Coverage</p>
-                <p>Global Updates</p>
+              <div className="p-8">
+
+                <p className="text-sm text-[#4f7cab] font-semibold mb-4">
+                  TECHNOLOGY
+                </p>
+
+                <h3 className="text-4xl font-black leading-tight mb-5">
+                  AI Tools Continue Expanding Across Healthcare
+                </h3>
+
+                <p className="text-lg text-gray-600 leading-relaxed mb-8">
+                  Hospitals and researchers continue integrating AI
+                  systems into diagnostics and patient care.
+                </p>
+
+                <div className="text-sm text-gray-400">
+                  5 minute read
+                </div>
+
               </div>
 
+            </Link>
+
+          </div>
+
+          {/* Markets */}
+          <div>
+
+            <div className="flex justify-between items-center mb-8">
+
+              <h2 className="text-3xl font-black">
+                Markets
+              </h2>
+
+              <p className="text-sm text-gray-400">
+                Business, finance & the economy
+              </p>
+
             </div>
+
+            <Link
+              href="/briefing/global-markets"
+              className="grid lg:grid-cols-2 bg-white border border-[#efe7e3] rounded-[2rem] overflow-hidden hover:shadow-2xl transition"
+            >
+
+              <img
+                src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?q=80&w=1600&auto=format&fit=crop"
+                className="w-full h-full object-cover min-h-[320px]"
+              />
+
+              <div className="p-8">
+
+                <p className="text-sm text-[#3c8b61] font-semibold mb-4">
+                  MARKETS
+                </p>
+
+                <h3 className="text-4xl font-black leading-tight mb-5">
+                  Global Markets React To Interest Rate Signals
+                </h3>
+
+                <p className="text-lg text-gray-600 leading-relaxed mb-8">
+                  Investors continue monitoring inflation and central bank policy decisions.
+                </p>
+
+                <div className="text-sm text-gray-400">
+                  4 minute read
+                </div>
+
+              </div>
+
+            </Link>
+
+          </div>
+
+          {/* Science */}
+          <div>
+
+            <div className="flex justify-between items-center mb-8">
+
+              <h2 className="text-3xl font-black">
+                Science
+              </h2>
+
+              <p className="text-sm text-gray-400">
+                Discoveries, climate & research
+              </p>
+
+            </div>
+
+            <Link
+              href="/briefing/ocean-species"
+              className="grid lg:grid-cols-2 bg-white border border-[#efe7e3] rounded-[2rem] overflow-hidden hover:shadow-2xl transition"
+            >
+
+              <img
+                src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?q=80&w=1600&auto=format&fit=crop"
+                className="w-full h-full object-cover min-h-[320px]"
+              />
+
+              <div className="p-8">
+
+                <p className="text-sm text-[#3f84a0] font-semibold mb-4">
+                  SCIENCE
+                </p>
+
+                <h3 className="text-4xl font-black leading-tight mb-5">
+                  Scientists Discover New Deep Ocean Species
+                </h3>
+
+                <p className="text-lg text-gray-600 leading-relaxed mb-8">
+                  Marine researchers documented several previously unknown species.
+                </p>
+
+                <div className="text-sm text-gray-400">
+                  7 minute read
+                </div>
+
+              </div>
+
+            </Link>
 
           </div>
 
         </div>
 
-      </footer>
+      </section>
 
     </main>
   );
